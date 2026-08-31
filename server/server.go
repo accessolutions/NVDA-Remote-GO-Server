@@ -25,10 +25,6 @@ func AddClient(c *Client) {
 	ip := c.GetIP()
 	Log(LOG_CONNECTION, "Client "+strconv.Itoa(lastID)+" has connected from "+ip)
 	sl.Unlock()
-	if AdminEnabled() {
-		requestGeoLocation(ip)
-		recordHistoryConnection(c)
-	}
 }
 
 func FindClient(c *Client) bool {
@@ -47,9 +43,6 @@ func RemoveClient(c *Client) {
 		return
 	}
 	cc := c.GetChannel()
-	if AdminEnabled() {
-		finishHistoryConnection(c)
-	}
 	if cc != nil {
 		cc.Remove(c)
 	}

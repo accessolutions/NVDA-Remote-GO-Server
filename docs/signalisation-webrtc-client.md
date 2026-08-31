@@ -65,30 +65,20 @@ l'écran est partagé, puisque c'est lui qui possède la piste vidéo.
 
 ---
 
-## 2. Serveur de test disponible
+## 2. Exemple de configuration de test
 
-L'instance de test est déployée et fonctionnelle, **en parallèle de la production
-qui reste inchangée**.
+Le serveur peut être testé sur une adresse et un port de votre choix. Exemple :
 
-| Paramètre | Valeur |
+| Paramètre | Valeur d'exemple |
 |---|---|
-| Hôte | `nvdaremote.accessolutions.fr` |
-| WebSocket | `wss://nvdaremote.accessolutions.fr:8443/` |
-| TLS brut (protocole historique) | `nvdaremote.accessolutions.fr:6838` |
+| Adresse WebSocket | `wss://example.org:8443/` |
+| TLS brut (protocole historique) | `example.org:6837` |
 | Sous-protocole WebSocket | `nvdaremote/2.0` |
-| Certificat | Let's Encrypt, valide jusqu'au 5 novembre 2026 |
-| Partage d'écran | activé (`-screen-share`) |
-| Conteneur | `nvdaremote-screenshare-test` |
+| Partage d'écran | activé avec `-screen-share` |
 
-La production reste sur `:443` (WebSocket) et `:6837` (TLS brut) et n'a pas la
-fonctionnalité activée.
-
-**Avertissement TURN.** Les URL `stun:nvdaremote.accessolutions.fr:3478` et
-`turn:nvdaremote.accessolutions.fr:3478?transport=udp` sont configurées, mais
-**aucun serveur coturn n'est encore installé**. Le serveur renverra donc ces URL,
-mais elles ne répondront pas. Pour les premiers essais, utilisez un STUN public
-(par exemple `stun:stun.l.google.com:19302`) ; le pair à pair fonctionnera dans
-la plupart des cas hors NAT symétrique.
+Pour les premiers essais, utilisez un STUN public, par exemple
+`stun:stun.l.google.com:19302`. Un serveur TURN est nécessaire lorsque la
+connexion pair à pair échoue derrière un NAT restrictif.
 
 ---
 
@@ -493,7 +483,7 @@ comporter :
 ```
 use-auth-secret
 static-auth-secret=<le même secret que celui du serveur NVDA Remote>
-realm=nvdaremote.accessolutions.fr
+realm=example.org
 listening-port=3478
 tls-listening-port=5349
 ```

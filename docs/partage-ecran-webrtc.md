@@ -424,11 +424,11 @@ appliquer ce comportement à un flux d'écran exposerait le bureau de l'utilisat
 Un compteur simple par client sur les messages de signalisation, afin qu'un
 client malveillant ne puisse pas inonder un pair via `webrtc_candidate`.
 
-### 6.5 Journalisation et administration
+### 6.5 Journalisation et supervision externe
 
 Ajout d'événements au journal de canal pour l'ouverture et la fermeture d'une
-session de partage, et exposition du nombre de sessions actives dans les routes
-d'administration existantes ([server/admin.go](server/admin.go)).
+session de partage. Toute supervision Web éventuelle relève d'un projet externe
+et d'une API explicitement définie ; elle ne fait pas partie du serveur relais.
 
 ---
 
@@ -820,9 +820,9 @@ C'est le point de départ recommandé.
    serveur entier ?
 2. Faut-il journaliser les sessions de partage à des fins de traçabilité, et
    pendant combien de temps, au regard du RGPD ?
-3. L'infrastructure TURN sera-t-elle hébergée sur le même serveur que
-   `nvdaremote.accessolutions.fr`, ou sur une machine dédiée ? La seconde option
-   est préférable pour isoler les pics de trafic.
+3. L'infrastructure TURN sera-t-elle hébergée sur le même serveur que le relais
+  NVDA Remote, ou sur une machine dédiée ? La seconde option est préférable
+  pour isoler les pics de trafic.
 4. Quelle version minimale d'Edge exiger, et comment la vérifier avant de
    déclarer la capacité `screen_share/1` ? La maquette a été validée sur
    151.0.4129.72.

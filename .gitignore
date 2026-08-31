@@ -3,6 +3,9 @@ dist/
 *.log
 *.pid
 nvdaRemoteServer.json
+cert.pem
+server.crt
+server.key
 
 # Configuration locale de deploiement. Contient les domaines, chemins et tout
 # element propre a une installation. Ne doit jamais etre versionne.

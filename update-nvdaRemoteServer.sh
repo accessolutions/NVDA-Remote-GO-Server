@@ -18,7 +18,7 @@ echo Checking version.
 version=$(check ${binary} version)
 echo Current version ${version}
 echo Downloading.
-check wget -q https://github.com/tech10/nvdaRemoteServer/releases/latest/download/${program}.tar.gz
+check wget -q https://github.com/accessolutions/NVDA-Remote-GO-Server/releases/latest/download/${program}.tar.gz
 echo Extracting.
 check tar -axf ${program}.tar.gz
 echo Checking new version.

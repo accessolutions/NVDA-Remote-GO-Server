@@ -1,6 +1,17 @@
-# Introduction
+# NVDA Remote GO — serveur uniquement
 
-> **Reference repository.** The official repository for this Accessolutions fork is [accessolutions/NVDA-Remote-GO](https://github.com/accessolutions/NVDA-Remote-GO), branch `main`. All development happens there. The repository [accessolutions/NVDA-Remote-GO-Server](https://github.com/accessolutions/NVDA-Remote-GO-Server) is a read only public mirror, regenerated from `main` without the administration dashboard, the geolocation and the Accessolutions deployment scripts. Do not commit to the mirror directly. The original upstream project is [tech10/nvdaRemoteServer](https://github.com/tech10/nvdaRemoteServer).
+Cette branche distribue uniquement le serveur relais NVDA Remote. Elle ne
+contient ni page Web d'administration, ni authentification d'administration,
+ni service de géolocalisation. Le tableau de bord Web reste un projet public
+indépendant d'Accessolutions.
+
+> **Read only mirror.** This repository is regenerated from the branch `main` of
+> [accessolutions/NVDA-Remote-GO](https://github.com/accessolutions/NVDA-Remote-GO),
+> without the administration dashboard, the geolocation and the Accessolutions
+> deployment scripts. All development happens in that repository, so pull
+> requests and commits made here would be overwritten on the next
+> regeneration. The original upstream project is
+> [tech10/nvdaRemoteServer](https://github.com/tech10/nvdaRemoteServer).
 
 Welcome to the server for the NVDARemote addon, written in the [Go programming language.](https://golang.org/) The idea for this program was enspired by [the one released here.](https://github.com/jmdaweb/NVDARemoteServer)
 
@@ -23,7 +34,7 @@ My goals for this project are to create a stable server for the NVDARemote addon
 
 ## Binary releases
 
-On the [releases](https://github.com/tech10/nvdaRemoteServer/releases) page, there are compiled binaries for various operating systems and architectures that Go supports. I have made an effort to ensure each binary is a completely static build, and thus, not dependent on any libraries that may or may not be used in different operating systems upon which the program can be run. Since there are numerous systems and configurations available for use, the download and installation of the server's binary builds won't be completely covered in this documentation.
+On the [releases](https://github.com/accessolutions/NVDA-Remote-GO-Server/releases) page, there are compiled binaries for various operating systems and architectures that Go supports. I have made an effort to ensure each binary is a completely static build, and thus, not dependent on any libraries that may or may not be used in different operating systems upon which the program can be run. Since there are numerous systems and configurations available for use, the download and installation of the server's binary builds won't be completely covered in this documentation.
 
 Due to some recent deprecation notices in Goreleaser, the following changes have been made to the archive file format.
 
@@ -35,7 +46,7 @@ Some basic instructions to download and use the binary on Linux using a x86_64 a
 ```console
 # Assume wget is installed.
 # First, download the latest archive.
-$ wget https://github.com/tech10/nvdaRemoteServer/releases/latest/download/nvdaRemoteServer_linux_amd64.tar.gz
+$ wget https://github.com/accessolutions/NVDA-Remote-GO-Server/releases/latest/download/nvdaRemoteServer_linux_amd64.tar.gz
 # Use tar to extract the archive and change to the directory.
 $ tar -axf ./nvdaRemoteServer_linux_amd64.tar.gz
 $ cd ./nvdaRemoteServer_linux_amd64
@@ -59,7 +70,7 @@ There are currently no packaged releases of this program, requiring manual insta
 With the latest version of Go installed, use the following command.
 
 ```console
-$ go install github.com/tech10/nvdaRemoteServer@latest
+$ go install github.com/accessolutions/NVDA-Remote-GO-Server@latest
 ```
 
 This should download and compile the latest code, placing the binary within your GOBIN environment variable. Presuming you have the GOBIN in your path, you will be able to execute it fairly easily. If not, you will need to update your path or execute the binary with its full path.
@@ -70,8 +81,8 @@ This should download and compile the latest code, placing the binary within your
 If you require a completely static build of the program, you can clone the GitHub repository and execute the bash script. So long as you have [musl libc](https://www.musl-libc.org/) installed, and musl-gcc in your path, you can do the following:
 
 ```console
-$ git clone https://github.com/tech10/nvdaRemoteServer
-$ cd ./nvdaRemoteServer
+$ git clone https://github.com/accessolutions/NVDA-Remote-GO-Server
+$ cd ./NVDA-Remote-GO-Server
 $ ./build-static.sh
 ```
 
@@ -80,28 +91,28 @@ Installing musl libc is beyond the scope of this document, and is specific to yo
 
 ## Docker
 
-Thanks to a feature request in [issue 1,](https://github.com/tech10/nvdaRemoteServer/issues/1) a Dockerfile has been added. Automatically built and published images with GitHub actions are currently placed on the GitHub Container Registry, a service that is in public beta. As such, this service is subject to change until it's announced as stable. I don't anticipate many changes to the service, so everything ought to continue working as is.
+The Dockerfile builds a minimal static image. Images can be published by the repository owner to the GitHub Container Registry or another registry.
 
 All example commands expose the host networking to the docker image, which is the quickest means of hosting the service without any difficulty. There are other ways, but they won't work as well with IPV6 unless you set it up, and are beyond the scope of this document.
 
-By default, the docker image will contain the certificate within the GitHub repository, and utalize it. This will prevent entropy difficulties on systems that may not be able to generate their own certificates quickly. This can be altered by the user at the run time of the Docker image. Presuming your image is tagged nvdaremoteserver, here is a sample command.
+The container generates a self-signed certificate at startup when no certificate is mounted. For production, mount a certificate and key issued for the server hostname. Presuming your image is tagged nvdaremoteserver, here is a sample command.
 
 ```console
 $ docker run --network host nvdaremoteserver /nvdaRemoteServer
 ```
 
-This will run the Docker image with no parameters, allowing the server to choose its own defaults. This will prevent it from automatically using the included certificate within the git repository. To use the included certificate, you can use the minimal examples below.
+This will run the Docker image with no parameters, allowing the server to choose its own defaults.
 
 
 ### Downloading the Docker image
 
 #### GitHub Container Registry
 
-The automatically built images are [located here.](https://github.com/users/tech10/packages/container/package/nvdaremoteserver-docker) Provided on that page is a command you can copy to the clipboard which should pull the latest image. Here is an example use of downloading and running the image.
+The automatically built image can be published at the repository owner's container registry. The expected image name is `ghcr.io/accessolutions/nvda-remote-go-server`.
 
 ```console
-$ docker pull ghcr.io/tech10/nvdaremoteserver-docker:latest
-$ docker run --network host ghcr.io/tech10/nvdaremoteserver-docker:latest
+$ docker pull ghcr.io/accessolutions/nvda-remote-go-server:latest
+$ docker run --network host ghcr.io/accessolutions/nvda-remote-go-server:latest
 ```
 
 
@@ -110,33 +121,36 @@ $ docker run --network host ghcr.io/tech10/nvdaremoteserver-docker:latest
 Images are available on [Docker Hub.](https://hub.docker.com) They are not automatically built as they once were, due to that feature leaving free accounts on June 18, 2021. The images may not be as up to date as those on GitHub. Here is an example to pull the latest image and run it.
 
 ```console
-$ docker pull tech10/nvdaremoteserver
-$ docker run --network host tech10/nvdaremoteserver
+$ docker pull accessolutions/nvda-remote-go-server
+$ docker run --network host accessolutions/nvda-remote-go-server
 ```
 
 
 ### Manually build docker image
 
-Clone the repository, and from within the directory, build a Docker image, then run it. Some sample commands are below, one of which will update the certificate from the repository, rewriting it to a freshly generated certificate. To update the certificate, you need go installed, as documented within the shell script. If you simply want to build the docker image, remove the command updating the certificate. You only need Docker installed in order to build the image.
+Clone the repository, and from within the directory, build a Docker image, then run it. You only need Docker installed in order to build the image.
 
 ```console
-$ git clone https://github.com/tech10/nvdaRemoteServer
-$ cd ./nvdaRemoteServer
-$ ./update-cert.sh
+$ git clone https://github.com/accessolutions/NVDA-Remote-GO-Server
+$ cd ./NVDA-Remote-GO-Server
 $ docker build -t nvdaremoteserver-docker .
 $ docker run --network host nvdaremoteserver-docker
 ```
 
 
-# About the included certificate
+# About certificates
 
-The included certificate file is a single file that contains an automatically generated self-signed certificate from this program, along with its private key. They are both encoded in the same pem format that the official addon uses. Before every release, a new certificate file is generated and uploaded to the GitHub repository. For now, this is how it is placed in the Docker images, and how it is made available to other users. This is subject to change in the future.
+No certificate or private key is included in the public repository. When no
+certificate is supplied, the server generates a self-signed certificate in
+memory for the current execution. For a persistent deployment, provide a
+certificate and key with `-cert-file` and `-key-file`, or generate one with
+`-gen-cert-file` before starting the server.
 
 
 # Usage
 
 ```console
-$ nvdaRemoteServer [-pid-file /path/to/pid/file] [-conf-file /path/to/configuration/file] [-conf-read=true] [-gen-conf-file /path/to/generated/configuration/file] [-gen-conf-dir=false] [-create=false] [-address :6837] [-ws-address :443] [-ws-path /] [-ws-raw=true] [-cert-file /path/to/ssl/certificate] [-key-file /path/to/ssl/key] [-gen-cert-file /path/to/created/cert/file] [-motd "Example message of the day."] [-motd-always-display=false] [-send-origin=true] [-screen-share=false] [-turn-url stun:turn.example.com:3478] [-turn-secret secret] [-turn-secret-file /path/to/turn/secret] [-turn-ttl 3600] [-log-level=0] [-log-file /path/to/log/file] [-admin=false] [-admin-path /admin] [-admin-data-file /data/admin-history.db] [-geoip-api-url https://ipwho.is] [-launch=true]
+$ nvdaRemoteServer [-pid-file /path/to/pid/file] [-conf-file /path/to/configuration/file] [-conf-read=true] [-gen-conf-file /path/to/generated/configuration/file] [-gen-conf-dir=false] [-create=false] [-address :6837] [-ws-address :443] [-ws-path /] [-ws-raw=true] [-cert-file /path/to/ssl/certificate] [-key-file /path/to/ssl/key] [-gen-cert-file /path/to/created/cert/file] [-motd "Example message of the day."] [-motd-always-display=false] [-send-origin=true] [-screen-share=false] [-turn-url stun:turn.example.com:3478] [-turn-secret secret] [-turn-secret-file /path/to/turn/secret] [-turn-ttl 3600] [-log-level=0] [-log-file /path/to/log/file] [-launch=true]
 ```
 
 Please note that the brackets around a parameter indicate that it is optional.
@@ -235,7 +249,7 @@ Once the TLS handshake is complete, the server looks at the first decrypted byte
 
 This is what allows older clients configured on port 443 to keep connecting without being reconfigured. Set this parameter to false to restore the WebSocket only behavior. It has no effect on the `-address` listeners, which always speak the historic protocol.
 
-A full description of the design, the tests and the rollback procedure is available in [TCP-and-WebSocket.md](TCP-and-WebSocket.md).
+The detection reads a single byte, keeps it in the buffer handed to the protocol handler, and applies a ten second deadline so that a connection which stays silent after the handshake is closed instead of holding a goroutine.
 
 
 #### `-cert-file`
@@ -356,42 +370,6 @@ Each level above the previous will also log what the prior level is logging. For
 #### `-launch`
 
 By default, the server will attempt to launch itself if nothing has caused it to abort execution prematurely. If you set this parameter to false, the server will shut down immediately after most configuration is complete. This can be useful if you only wanted to generate a self-signed certificate and write it to a file, for instance.
-
-
-#### `-admin`
-
-Enable the web administration dashboard. The dashboard is served by the secure WebSocket listener and is available at `/admin` by default. The fixed username is `administrator`; the password is defined during the first connection and can be persisted with `-admin-password-file`.
-
-
-#### `-admin-path`
-
-Change the URL path of the web administration dashboard. The default path is `/admin`.
-
-
-#### `-admin-data-file`
-
-Path to the SQLite database used by the administration history. The database
-contains the connection sessions and periodic resource measurements. If this
-parameter is empty, the server stores `admin-history.db` next to the admin
-password file, or in the current directory when no password file is used.
-Use a persistent volume when running in Docker. There is no automatic data
-retention limit.
-
-The dashboard's **Historique** link provides three views: daily, monthly and
-yearly. Daily rows open a details page with hourly statistics, connection
-start/end times, durations, IP addresses, roles and channels. CPU metrics show
-both the global machine usage and the usage of the Go server process. Memory
-metrics show both global system memory and the Go process allocation.
-
-All history periods use the `Europe/Paris` timezone. The number of unique
-connections is based on distinct IP addresses observed during the period.
-
-
-#### `-geoip-api-url`
-
-Configure the base URL of the IP geolocation API used by the administration dashboard. The default is `https://ipwho.is`. For each public client IP, the dashboard can display the city, region and country in one `Localisation` column. Lookups are asynchronous and cached for 24 hours, so they do not delay client connections and repeated connections do not consume one request each.
-
-Set this parameter to an empty value to disable geolocation. Private, local and invalid IP addresses are never sent to the API. IP geolocation is approximate and must not be considered an exact physical address.
 
 
 ## Other parameters

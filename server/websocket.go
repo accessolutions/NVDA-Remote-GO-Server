@@ -38,7 +38,6 @@ func (s *Server) listenWebSocket() error {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc(path, s.handleWebSocket)
-	registerAdminRoutes(mux)
 	httpServer := &http.Server{Handler: mux}
 
 	s.Lock()

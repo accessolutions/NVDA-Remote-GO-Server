@@ -1,6 +1,6 @@
 package server
 
-import "github.com/tech10/nvdaRemoteServer/signals"
+import "github.com/accessolutions/NVDA-Remote-GO-Server/signals"
 
 func signals_init() {
 	sig := <-signals.Wait()

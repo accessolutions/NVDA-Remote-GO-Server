@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	. "github.com/tech10/nvdaRemoteServer/server"
+	. "github.com/accessolutions/NVDA-Remote-GO-Server/server"
 )
 
 var Version string = "development"
